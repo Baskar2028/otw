@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OverTheWire | Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Admin Login Section -->
+    <div id="loginSection" class="admin-login-container">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="btn close"></span>
+                <span class="btn minimize"></span>
+                <span class="btn maximize"></span>
+                <span class="title">root@sempo-admin:~/login</span>
+            </div>
+            <div class="terminal-body">
+                <h2>ADMINISTRATOR ACCESS</h2>
+                <p>Restricted area. Please enter credentials.</p>
+                <form id="adminLoginForm">
+                    <div class="input-group">
+                        <label>Username_</label>
+                        <input type="text" id="adminUsername" required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label>Password_</label>
+                        <input type="password" id="adminPassword" required autocomplete="off">
+                    </div>
+                    <div id="loginError" class="error-text"></div>
+                    <button type="submit" class="btn-submit">> AUTHENTICATE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Section (Hidden by default) -->
+    <div id="dashboardSection" class="dashboard-container" style="display: none;">
+        
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>> OTW_ADMIN</h2>
+                <span class="status-indicator" id="compStatusIndicator">Checking Status...</span>
+            </div>
+
+            <div class="control-panel">
+                <h3>Competition Controls</h3>
+                <button id="btnStart" class="btn-control start">START COMPETITION</button>
+                <button id="btnPause" class="btn-control pause">PAUSE COMPETITION</button>
+                <button id="btnReset" class="btn-control danger">RESET SYSTEM</button>
+                <button id="btnExport" class="btn-control">EXPORT CSV</button>
+            </div>
+            
+            <div class="admin-notes">
+                <p><strong>Note:</strong> Starting the competition enables player registrations and timer activation.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Sympo Event Dashboard</h1>
+                <div class="refresh-indicator">Auto-refreshing every 5s <span class="dot-pulse"></span></div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Total Participants</div>
+                    <div class="stat-value" id="statTotal">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Active / Completed</div>
+                    <div class="stat-value"><span id="statActive">0</span> / <span id="statCompleted">0</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Highest Score</div>
+                    <div class="stat-value" id="statHigh">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Average Score</div>
+                    <div class="stat-value" id="statAvg">0</div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard-section">
+                <h2>Live Leaderboard</h2>
+                <div class="table-container">
+                    <table id="leaderboardTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player Name</th>
+                                <th>College/Dept</th>
+                                <th>Progress</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Player Details Modal -->
+    <div id="playerModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalPlayerName">Player Details</h2>
+                <button id="closeModal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Participant ID</span>
+                        <span class="detail-val" id="modId">---</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">College</span>
+                        <span class="detail-val" id="modCollege">---</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Current Score</span>
+                        <span class="detail-val" id="modScore">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Mission Progress</span>
+                        <span class="detail-val" id="modMission">1 / 10</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Hints Used</span>
+                        <span class="detail-val" id="modHints">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-val" id="modStatus">active</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Start Time</span>
+                        <span class="detail-val" id="modStart">---</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">End Time</span>
+                        <span class="detail-val" id="modEnd">---</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

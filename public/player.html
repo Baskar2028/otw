@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OverTheWire | Competition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Top Navigation / Status Bar -->
+        <header class="top-bar">
+            <div class="logo">> OVER_THE_WIRE</div>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">Operative</span>
+                    <span class="stat-value" id="playerName">Loading...</span>
+                </div>
+                
+                <div class="stat-box">
+                    <span class="stat-label">Progress</span>
+                    <span class="stat-value" id="playerProgress">0 / 10</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span class="stat-value" id="playerScore">0000</span>
+                </div>
+                
+                <div class="stat-box">
+                    <span class="stat-label">Time Remaining</span>
+                    <span class="stat-value timer" id="timerDisplay">--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            
+            <!-- Left Panel: Mission Briefing -->
+            <aside class="mission-panel">
+                <div class="mission-header">
+                    <div class="mission-id" id="missionId">MISSION 00</div>
+                    <h2 class="mission-title" id="missionTitle">Initializing...</h2>
+                    <div class="mission-meta">
+                        <span>Difficulty: <span class="mission-difficulty" id="missionDifficulty">--</span></span>
+                        <span id="missionPoints">-- pts</span>
+                    </div>
+                </div>
+
+                <div class="mission-section">
+                    <h3>Objective</h3>
+                    <p id="missionObjective">Awaiting connection to main server...</p>
+                </div>
+
+                <div class="mission-section">
+                    <h3>Briefing</h3>
+                    <p id="missionStory">Please stand by.</p>
+                </div>
+
+                <div class="hint-section">
+                    <button id="hintBtn" class="btn-hint">Request Intel (Cost: Points)</button>
+                    <div id="hintDisplay" class="hint-display"></div>
+                </div>
+            </aside>
+
+            <!-- Right Panel: Terminal & Submission -->
+            <section class="terminal-panel">
+                
+                <!-- Simulated Terminal Area -->
+                <div class="terminal-container" id="terminalContainer">
+                    <div id="terminalOutput" class="terminal-output">
+                        <div class="term-line term-result">Welcome to the Sympo Secure Terminal.</div>
+                        <div class="term-line term-result">Type commands to investigate the filesystem.</div>
+                    </div>
+                    
+                    <div class="terminal-input-wrapper">
+                        <span class="term-prompt" id="termPrompt">user@sempo:~$</span>
+                        <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+                    </div>
+                </div>
+
+                <!-- Flag Submission Box -->
+                <div class="submission-panel">
+                    <span class="flag-prefix">FLAG_SUBMISSION ></span>
+                    <input type="text" id="flagInput" class="flag-input" placeholder="Enter flag eg: FLAG{ij-skhf}." autocomplete="off" spellcheck="false">
+                    <button id="submitFlagBtn" class="btn-submit-flag">SUBMIT</button>
+                    
+                </div>
+                <div id="submissionMsg" class="submission-message" style="padding-left: 20px; padding-bottom: 10px; background-color: var(--bg-base);"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Competition Complete / Time Up Overlay -->
+    <div class="overlay" id="endScreen">
+        <div class="end-screen-card">
+            <h1 id="endTitle">COMPETITION COMPLETE</h1>
+            
+            <div class="end-stats">
+                <div class="end-stat-row">
+                    <span>Operative:</span>
+                    <span id="endPlayerName" style="color: var(--term-bright);">---</span>
+                </div>
+                <div class="end-stat-row">
+                    <span>Final Score:</span>
+                    <span id="endScore" style="color: var(--term-bright);">0</span>
+                </div>
+                <div class="end-stat-row">
+                    <span>Missions Completed:</span>
+                    <span id="endMissions" style="color: var(--term-bright);">0 / 10</span>
+                </div>
+                <div class="end-stat-row">
+                    <span>Hints Used:</span>
+                    <span id="endHints" style="color: var(--term-bright);">0</span>
+                </div>
+            </div>
+            
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                Please wait for the organizers to announce the final results and leaderboards.
+            </p>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="terminal.js"></script>
+    <script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OverTheWire | Sympo Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-container terminal-window">
+        <div class="terminal-header">
+            <span class="btn close"></span>
+            <span class="btn minimize"></span>
+            <span class="btn maximize"></span>
+            <span class="title">root@sempo:~/auth</span>
+        </div>
+        <div class="terminal-body">
+            <h1 class="glitch-text">OVER THE WIRE</h1>
+            <h2 class="sub-text">Sempo Cybersecurity Challenge</h2>
+            
+            <p class="auth-prompt">Please authenticate to begin your session. The competition will start when the administrator clicks START.</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="name">Name_</label>
+                    <input type="text" id="name" name="name" required autocomplete="off" spellcheck="false" placeholder="Enter your full name">
+                </div>
+                
+                <div class="input-group">
+                    <label for="college">College/Department_</label>
+                    <input type="text" id="college" name="college" autocomplete="off" spellcheck="false" placeholder="Enter your college or department">
+                </div>
+                
+                <div class="input-group">
+                    <label for="participantId">Participant ID_</label>
+                    <input type="text" id="participantId" name="participantId" required autocomplete="off" spellcheck="false" placeholder="Enter your unique ID">
+                </div>
+
+                <div id="errorMessage" class="error-text"></div>
+
+                <button type="submit" class="btn-submit">> INITIALIZE_CONNECTION</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const college = document.getElementById('college').value.trim();
+            const participantId = document.getElementById('participantId').value.trim();
+            const errorDiv = document.getElementById('errorMessage');
+            const submitBtn = document.querySelector('.btn-submit');
+            
+            errorDiv.textContent = '';
+            submitBtn.textContent = '> ESTABLISHING_LINK...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, college, participantId })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    submitBtn.textContent = '> ACCESS_GRANTED';
+                    submitBtn.classList.add('success');
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 500);
+                } else {
+                    errorDiv.textContent = data.error || 'Connection failed. Please try again.';
+                    submitBtn.textContent = '> INITIALIZE_CONNECTION';
+                    submitBtn.disabled = false;
+                }
+            } catch (err) {
+                console.error(err);
+                errorDiv.textContent = 'Server unreachable. Please contact the administrator.';
+                submitBtn.textContent = '> INITIALIZE_CONNECTION';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
